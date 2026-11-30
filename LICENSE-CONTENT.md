@@ -1,13 +1,13 @@
 # Content licence
 
 The playbook (`rules/unslop.md` and the rule files generated from it), the descriptions in `libraries.json`, and the
-documentation in this repository are © 2026 Deliver Website and licensed under the
+documentation in this repository are © 2026 DeliverWebsite and licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt this content for any purpose, including commercially, as long as you give appropriate credit:
 
-> Based on unslop by Deliver Website (https://github.com/deliverwebsite/unslop)
+> Based on unslop by DeliverWebsite (https://github.com/deliverwebsite/unslop)
 
 The scripts in `scripts/` are licensed separately under the MIT licence (see `LICENSE`).
 

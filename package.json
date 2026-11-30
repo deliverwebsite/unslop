@@ -4,7 +4,7 @@
   "description": "A design playbook for AI coding agents, plus a linter that catches the tells of AI-generated interfaces.",
   "type": "module",
   "license": "MIT",
-  "author": "Deliver Website (https://deliverwebsite.com)",
+  "author": "DeliverWebsite (https://deliverwebsite.com)",
   "homepage": "https://github.com/deliverwebsite/unslop",
   "repository": {
     "type": "git",
