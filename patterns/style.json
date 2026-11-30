@@ -35,13 +35,13 @@
       "id": "gradient-text",
       "severity": "warn",
       "scope": "style",
-      "regex": "\\bbg-clip-text\\b|background-clip\\s*:\\s*text",
+      "regex": "\\bbg-clip-text\\b|(?<!-webkit-)background-clip\\s*:\\s*text",
       "max": 1,
       "message": "Gradient text used more than once in this file.",
       "fix": "Use weight and size for emphasis. Keep gradient text to one moment, if any.",
       "examples": {
         "bad": ["<h1 class=\"bg-clip-text\"></h1><h2 class=\"bg-clip-text\"></h2>"],
-        "good": ["<h1 class=\"bg-clip-text\"></h1>"]
+        "good": ["<h1 class=\"bg-clip-text\"></h1>", "h1 { -webkit-background-clip: text; background-clip: text; }"]
       }
     },
     {
@@ -75,7 +75,7 @@
       "scope": "style",
       "regex": "\\banimate-(?:blob|float|floating|shimmer|glow|gradient|aurora|orbit)\\b|@keyframes\\s+(?:blob|float|floating|shimmer|glow|gradient|aurora|orbit)\\b",
       "message": "Decorative looping motion with no job.",
-      "fix": "Remove it, or replace it with motion that explains something: a value updating, a list receiving an item.",
+      "fix": "Remove it, or give the motion a purpose: show a value changing or a new item arriving.",
       "examples": {
         "bad": ["<div class=\"animate-blob\"></div>", "@keyframes float { to { transform: translateY(-8px) } }"],
         "good": ["<div class=\"animate-spin\"></div>"]
@@ -183,6 +183,21 @@
       "examples": {
         "bad": ["<div class=\"absolute rounded-full bg-violet-500 blur-3xl\"></div>", "filter: blur(80px);"],
         "good": ["<div class=\"blur-sm\"></div>", "filter: blur(2px);"]
+      }
+    },
+    {
+      "id": "eyebrow-labels",
+      "severity": "warn",
+      "scope": "style",
+      "regex": "\\buppercase\\b[^\"'`\\n]*\\btracking-(?:wide|wider|widest|\\[0?\\.\\d+em\\])\\b|\\btracking-(?:wide|wider|widest)\\b[^\"'`\\n]*\\buppercase\\b|text-transform\\s*:\\s*uppercase\\s*;[^}]*letter-spacing\\s*:\\s*0?\\.\\d+em|letter-spacing\\s*:\\s*0?\\.\\d+em\\s*;[^}]*text-transform\\s*:\\s*uppercase",
+      "max": 2,
+      "message": "Small spaced-out uppercase labels (eyebrows) used throughout this file.",
+      "fix": "Let headings carry the sections. Keep a small label only where it adds information the heading doesn't.",
+      "examples": {
+        "bad": [
+          "<p class=\"uppercase tracking-widest\">A</p><p class=\"uppercase tracking-wider\">B</p><p class=\"tracking-widest uppercase\">C</p>"
+        ],
+        "good": ["<p class=\"uppercase tracking-widest\">Pricing</p>", "h3 { text-transform: uppercase; }"]
       }
     }
   ]

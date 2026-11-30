@@ -37,4 +37,17 @@ export function formatText(results) {
   return out.join("\n");
 }
 
+// GitHub Actions annotations: each finding shows on the changed line of a pull request.
+export function formatGithub(results) {
+  const escape = (text) => text.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+  return results
+    .flatMap(({ file, findings }) =>
+      findings.map((f) => {
+        const level = f.severity === "error" ? "error" : "warning";
+        return `::${level} file=${file},line=${f.line},col=${f.column},title=unslop ${f.id}::${escape(`${f.message} Fix: ${f.fix}`)}`;
+      }),
+    )
+    .join("\n");
+}
+
 export const formatJson = (results) => JSON.stringify({ ...summarise(results), results }, null, 2);

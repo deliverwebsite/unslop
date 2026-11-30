@@ -64,6 +64,63 @@ test("init writes dedicated files whole, and dry runs write nothing", async () =
   assert.match(mdc, /^---\ndescription: .+\nalwaysApply: true\n---\n/);
 });
 
+test("init --design creates DESIGN.md once and never overwrites it", async () => {
+  const cwd = await tempDir();
+  const first = await init({ cwd, design: true, version: "1.0.0" });
+  assert.deepEqual(first.at(-1), { id: "design", path: "DESIGN.md", action: "created" });
+  const text = await readFile(join(cwd, "DESIGN.md"), "utf8");
+  assert.match(text, /^---\nversion: alpha\n/);
+  assert.match(text, /## Overview[\s\S]*## Colors[\s\S]*## Do's and Don'ts/);
+
+  await writeFile(join(cwd, "DESIGN.md"), "# Ours\n");
+  const again = await init({ cwd, design: true, version: "1.0.0" });
+  assert.equal(again.at(-1).action, "kept");
+  assert.equal(await readFile(join(cwd, "DESIGN.md"), "utf8"), "# Ours\n");
+});
+
+test("init --hook adds the lint hook to Claude Code settings once, keeping what is there", async () => {
+  const cwd = await tempDir();
+  await mkdir(join(cwd, ".claude"));
+  await writeFile(join(cwd, ".claude/settings.json"), JSON.stringify({ permissions: { allow: ["Bash(ls)"] } }));
+  const [, hook] = await init({ cwd, agents: ["claude"], hook: true, version: "1" });
+  assert.equal(hook.action, "updated");
+  const settings = JSON.parse(await readFile(join(cwd, ".claude/settings.json"), "utf8"));
+  assert.deepEqual(settings.permissions, { allow: ["Bash(ls)"] });
+  assert.match(settings.hooks.PostToolUse[0].hooks[0].command, /unslop lint --hook/);
+  const again = await init({ cwd, agents: ["claude"], hook: true, version: "1" });
+  assert.equal(again.at(-1).action, "unchanged");
+
+  await writeFile(join(cwd, ".claude/settings.json"), "{ not json");
+  await assert.rejects(init({ cwd, agents: ["claude"], hook: true, version: "1" }), /isn't valid JSON/);
+});
+
+test("lint --hook reports an agent's edit on stderr with exit 2, and stays silent otherwise", async () => {
+  const cwd = await tempDir();
+  const bad = join(cwd, "hero.tsx");
+  await writeFile(bad, "<h1>Supercharge your team</h1>\n");
+  await writeFile(join(cwd, "notes.txt"), "Seamless\n");
+  const run = (input) =>
+    new Promise((resolve) => {
+      const child = execFile(process.execPath, [BIN, "lint", "--hook"], { cwd }, (error, stdout, stderr) =>
+        resolve({ code: error?.code ?? 0, stderr }),
+      );
+      child.stdin.end(JSON.stringify(input));
+    });
+  const flagged = await run({ cwd, tool_name: "Edit", tool_input: { file_path: bad } });
+  assert.equal(flagged.code, 2);
+  assert.match(flagged.stderr, /hero\.tsx:1:5 error banned-phrase/);
+  assert.equal((await run({ cwd, tool_name: "Write", tool_input: { file_path: join(cwd, "notes.txt") } })).code, 0);
+  assert.equal((await run({ nonsense: true })).code, 0);
+});
+
+test("lint --github prints Actions annotations", async () => {
+  const cwd = await tempDir();
+  await writeFile(join(cwd, "a.html"), "<p>Seamless</p>\n");
+  const { stdout, code } = await run(cwd, "lint", "--github");
+  assert.equal(code, 1);
+  assert.match(stdout, /^::error file=a\.html,line=1,col=4,title=unslop banned-phrase::/);
+});
+
 test("init rejects unknown agents", async () => {
   await assert.rejects(init({ cwd: await tempDir(), agents: ["vim"], version: "1" }), /Unknown agent: vim/);
 });

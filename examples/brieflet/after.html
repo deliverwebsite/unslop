@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- The "after": the same product rebuilt with the unslop playbook and examples/brieflet/DESIGN.md. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brieflet: missed the thread? Read the brief.</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sections.css" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="/">Brieflet</a>
+      <nav aria-label="Main">
+        <a href="#check">Check a brief</a>
+        <a href="#reads">What it reads</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/sign-in">Sign in</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="hero">
+          <h1>Missed the thread? Read the brief.</h1>
+          <div>
+            <p class="lead">
+              Brieflet reads a chat channel, a doc or a meeting transcript and writes what was decided, who owns what,
+              and what is waiting on you. Every line links to the messages it came from.
+            </p>
+            <div class="actions">
+              <a class="btn" href="/connect">Connect your workspace</a>
+              <a class="link" href="/sample-brief">Read a sample brief</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" aria-label="Example: 148 unread messages in #launch-q3 become a four-line brief">
+          <div class="counter">
+            <p class="channel">#launch-q3, since Monday</p>
+            <span class="count">148</span>
+            <p class="count-label">unread messages</p>
+          </div>
+          <article class="brief">
+            <h2>The launch moved a week. One decision is waiting on you.</h2>
+            <ol>
+              <li data-covers="52">
+                <span>Launch moves from 14 to 21 October; the payments review isn't finished.</span
+                ><span class="covers">52 messages</span>
+              </li>
+              <li data-covers="38">
+                <span>Price stays at $12. The $15 test converted 18% worse.</span
+                ><span class="covers">38 messages</span>
+              </li>
+              <li data-covers="21">
+                <span>Mei owns the payments review, due Friday.</span><span class="covers">21 messages</span>
+              </li>
+              <li data-covers="37">
+                <span class="ask">Waiting on you: approve an extra QA week before launch?</span
+                ><span class="covers">37 messages</span>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+
+      <section class="wrap block" id="check" aria-labelledby="check-title">
+        <p class="divider">Check any line</p>
+        <div class="split">
+          <div>
+            <h2 id="check-title">Open a line. Read the messages behind it.</h2>
+            <p class="note">
+              A summary you can't check is a rumour. Every line keeps its sources: who said it, where and when. If
+              Brieflet can't find a source for a claim, the claim isn't in the brief.
+            </p>
+          </div>
+          <div class="claims">
+            <details class="claim" open>
+              <summary>
+                Price stays at $12. The $15 test converted 18% worse.<span class="count-sources">3 sources</span>
+              </summary>
+              <ol class="msgs">
+                <li>
+                  <span class="avatar" aria-hidden="true">A</span>
+                  <p>
+                    <b>Ade</b><time>Mon 10:40</time><br />Price test results are in: $15 converts 18% worse than $12.
+                  </p>
+                </li>
+                <li>
+                  <span class="avatar" aria-hidden="true">P</span>
+                  <p><b>Priya</b><time>Mon 11:02</time><br />Then we keep $12. Closing the price test.</p>
+                </li>
+                <li>
+                  <span class="avatar" aria-hidden="true">J</span>
+                  <p><b>Jonas</b><time>Mon 15:18</time><br />Pricing page copy is back to $12.</p>
+                </li>
+              </ol>
+            </details>
+            <details class="claim">
+              <summary>Mei owns the payments review, due Friday.<span class="count-sources">2 sources</span></summary>
+              <ol class="msgs">
+                <li>
+                  <span class="avatar" aria-hidden="true">P</span>
+                  <p>
+                    <b>Priya</b><time>Tue 14:25</time><br />New date is 21 Oct. Mei, can you own the payments review?
+                    Due Friday.
+                  </p>
+                </li>
+                <li>
+                  <span class="avatar" aria-hidden="true">M</span>
+                  <p><b>Mei</b><time>Tue 14:31</time><br />Yes, on it.</p>
+                </li>
+              </ol>
+            </details>
+            <details class="claim">
+              <summary>
+                Waiting on you: approve an extra QA week before launch?<span class="count-sources">1 source</span>
+              </summary>
+              <ol class="msgs">
+                <li>
+                  <span class="avatar" aria-hidden="true">J</span>
+                  <p>
+                    <b>Jonas</b><time>Wed 16:51</time><br />Since we're slipping anyway, can we add a QA week? Needs
+                    Dana's sign-off.
+                  </p>
+                </li>
+              </ol>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block" id="reads" aria-labelledby="reads-title">
+        <p class="divider">Where it reads</p>
+        <h2 id="reads-title">Whatever piled up while you were away.</h2>
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th scope="col">Source</th>
+              <th scope="col">Piled up</th>
+              <th scope="col">You read</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="src">#launch-q3<span>Chat channel, Monday to Wednesday</span></td>
+              <td><span class="big piled">148</span><span class="unit">messages</span></td>
+              <td><span class="big">4</span><span class="unit">lines</span></td>
+            </tr>
+            <tr>
+              <td class="src">Q3 plan<span>Shared doc, since you last opened it</span></td>
+              <td><span class="big piled">23</span><span class="unit">comments</span></td>
+              <td><span class="big">3</span><span class="unit">lines</span></td>
+            </tr>
+            <tr>
+              <td class="src">Tuesday sync<span>Meeting transcript</span></td>
+              <td><span class="big piled">52</span><span class="unit">minutes</span></td>
+              <td><span class="big">5</span><span class="unit">lines</span></td>
+            </tr>
+            <tr>
+              <td class="src">Vendor contract<span>Email thread, forwarded to Brieflet</span></td>
+              <td><span class="big piled">17</span><span class="unit">replies</span></td>
+              <td><span class="big">2</span><span class="unit">lines</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap block" id="nothing" aria-labelledby="nothing-title">
+        <p class="divider">When nothing happened</p>
+        <h2 id="nothing-title">A brief can be one line long.</h2>
+        <div class="calm" role="img" aria-label="Example brief: 12 unread messages in #design, nothing needs you">
+          <span class="small-count">12</span>
+          <p>
+            Nothing in #design needs you. Two small fixes shipped; no decisions changed.<span
+              >#design, since Monday</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap block" id="pricing" aria-labelledby="pricing-title">
+        <p class="divider">Pricing</p>
+        <h2 id="pricing-title">Your first five briefs are free every month.</h2>
+        <div class="plans">
+          <div>
+            <p class="name">Personal</p>
+            <p class="price">$0</p>
+            <p>Five briefs a month from one workspace.</p>
+          </div>
+          <div>
+            <p class="name">Team</p>
+            <p class="price">$8<span>per person a month</span></p>
+            <p>Unlimited briefs and a shared library of past briefs. Cancel any month.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/connect">Connect your workspace</a>
+          <a class="link" href="/sample-brief">Read a sample brief</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      Brieflet is a fictional product made for the unslop examples. Names and numbers are sample data.
+    </footer>
+    <script src="hero.js" defer></script>
+  </body>
+</html>

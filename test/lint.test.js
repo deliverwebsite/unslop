@@ -44,6 +44,17 @@ test("unslop-ignore comments skip a line, the next line, or the whole file", () 
   assert.deepEqual(ids("<!-- unslop-ignore-file -->\n<p>Seamless</p>"), []);
 });
 
+test("waivers can name the rules they skip and give a reason", () => {
+  const page = '<h1 class="bg-clip-text"></h1><h2 class="bg-clip-text"></h2>';
+  assert.deepEqual(ids(`${page} <!-- unslop-ignore gradient-text: brand headline -->`), []);
+  assert.deepEqual(ids(`${page} <!-- unslop-ignore neon-glow: unrelated -->`), ["gradient-text"]);
+  assert.deepEqual(
+    ids(`<!-- unslop-ignore-next-line banned-phrase, emoji-icon: quoting a competitor -->\n<p>Seamless</p>`),
+    [],
+  );
+  assert.deepEqual(ids(`<!-- unslop-ignore-next-line neon-glow -->\n<p>Seamless</p>`), ["banned-phrase"]);
+});
+
 test("multi-line tags are matched as a whole", () => {
   assert.deepEqual(ids('<img\n  src="/a.png"\n/>'), ["img-without-alt"]);
   assert.deepEqual(ids('<img\n  src="/a.png"\n  alt="Chart of weekly sign-ups"\n/>'), []);

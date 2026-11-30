@@ -5,6 +5,7 @@
 **Stop your AI coding agent from shipping interfaces that look AI-generated.**
 
 A design playbook your agent reads automatically, plus a linter that catches the tells it still slips in.
+For interfaces: websites, landing pages and app screens.
 
 [![check](https://github.com/deliverwebsite/unslop/actions/workflows/check.yml/badge.svg)](https://github.com/deliverwebsite/unslop/actions/workflows/check.yml)
 [![licence: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
@@ -25,6 +26,16 @@ Models do this because, when nobody specifies a design, they reproduce the avera
 copy, choose the typeface and accent on purpose, animate only when the motion explains something, design the empty
 and error states, and reuse a good component library instead of hand-rolling generic cards.
 
+## See the difference
+
+| Before: what an agent ships by default                        | After: the same product, built with unslop                          |
+| ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![Purple gradient landing page](examples/brieflet/before.jpg) | ![Page built around an unread counter](examples/brieflet/after.jpg) |
+| 14 lint errors, 22 warnings                                   | No findings, and a direction taken from the product                 |
+
+How it was made, including a first attempt that passed the linter and still looked generated:
+[`examples/brieflet`](examples/brieflet).
+
 ## Use it in 30 seconds
 
 Run this in your project. It finds the agents you use (Claude Code, Cursor, Copilot, or any tool that reads
@@ -35,7 +46,8 @@ npx @deliverwebsite/unslop init
 ```
 
 Already have a `CLAUDE.md`, `AGENTS.md` or Copilot instructions file? Your content stays; the playbook goes in a
-marked block at the end. Run `init` again any time to update that block. Pick agents explicitly with
+marked block at the end. Run `init` again any time to update that block. Add `--design` to also create a
+`DESIGN.md` to fill in before the first screen. Pick agents explicitly with
 `--agent claude --agent cursor`, or preview with `--dry-run`. (To run the latest version straight from GitHub, use
 `npx github:deliverwebsite/unslop init`.)
 
@@ -70,9 +82,25 @@ src/app/page.tsx
            fix: Say what the product does and for whom, with a concrete detail.
 ```
 
-It exits 1 on errors, so it can gate CI (`--strict` fails on warnings too; `--json` for tools). Ask your agent to
-run it before it says "done": the playbook's checklist already does. To skip a line on purpose, add an
-`unslop-ignore` comment on it, or `unslop-ignore-next-line` above it.
+**Let the agent check itself.** With Claude Code, add a hook that lints every UI file right after the agent edits
+it. The agent sees the findings and fixes them before it says "done":
+
+```sh
+npx @deliverwebsite/unslop init --hook
+```
+
+This adds one entry to `.claude/settings.json` and keeps everything already there. Hooks run without asking, so
+review it in `/hooks`.
+
+**Gate pull requests.** `lint` exits 1 on errors (`--strict` fails on warnings too). In GitHub Actions, `--github`
+puts each finding on the changed line of the pull request; `--json` is there for other tools:
+
+```yaml
+- run: npx @deliverwebsite/unslop lint src --github
+```
+
+**Waive a finding on purpose**, with the rule and a reason, on the line or the line above:
+`<!-- unslop-ignore gradient-text: brand headline -->`, `{/* unslop-ignore-next-line neon-glow: product photo */}`.
 
 <details>
 <summary>Every check</summary>
@@ -86,10 +114,14 @@ run it before it says "done": the playbook's checklist already does. To skip a l
 | `placeholder-copy`                | error   | Placeholder content.                                                                           |
 | `vague-button`                    | warning | Button or link text that doesn't say what happens.                                             |
 | `emoji-heading`                   | warning | Heading starts with an emoji, a common stand-in for a real icon or idea.                       |
+| `emoji-icon`                      | warning | Emoji used as an icon.                                                                         |
 | `made-up-stat`                    | warning | A round, unsourced stat that reads as made up.                                                 |
 | `tell-word`                       | warning | A word that has become a tell of generated copy, used more than once.                          |
 | `dot-separators`                  | warning | Little dots between words used as decoration.                                                  |
 | `numbered-sections`               | warning | Numbered section labels (01, 02, 03) as decoration.                                            |
+| `exclamation-ui`                  | warning | Exclamation mark in a heading, button or label.                                                |
+| `greeting-headline`               | warning | A greeting in a page title.                                                                    |
+| `dash-label`                      | warning | Uppercase label joined to a phrase with a dash, a template habit.                              |
 | `tailwind-motion-without-reduced` | warning | Tailwind animation with no reduced-motion variant in this file.                                |
 | `img-without-alt`                 | error   | Image without alt text.                                                                        |
 | `clickable-div`                   | warning | Click handler on a div or span, which keyboards and screen readers can't use.                  |
@@ -110,6 +142,7 @@ run it before it says "done": the playbook's checklist already does. To skip a l
 | `pulsing-dot`                     | warning | Pulsing green dot.                                                                             |
 | `coloured-left-border`            | warning | Coloured left border used as decoration on several blocks.                                     |
 | `hero-glow-blob`                  | warning | Large blurred shape, usually a coloured glow behind the hero.                                  |
+| `eyebrow-labels`                  | warning | Small spaced-out uppercase labels (eyebrows) used throughout this file.                        |
 
 <!-- patterns:end -->
 
@@ -122,14 +155,16 @@ run it before it says "done": the playbook's checklist already does. To skip a l
 3. **Typography.** A typeface chosen on purpose, a fixed-ratio type scale, no flair italics, mono only where it means something.
 4. **Colour.** A neutral base plus one accent from the product, as tokens. No purple gradients, glows, cream-by-default or glass.
 5. **Layout and spacing.** An 8 px scale, varied rhythm, not everything a card, nested radii, optical alignment.
-6. **Motion with a job.** Every animation states what it explains; timings; reduced-motion support.
-7. **Components.** Reuse a good component library, keep components small and reusable, respect licences.
-8. **Imagery and icons.** Real UI with data that adds up, real photos, one icon set, no sparkles for "AI".
-9. **Interface states and forms.** Empty, loading, error and success states; forms that help.
-10. **Laws of UX.** Progressive disclosure, defaults, recognition over recall, grouping, progress, peak-end, applied as rules.
-11. **Responsive and fast.** 360 px first, no layout shift, fonts and images that load fast.
-12. **Accessibility.** Semantic HTML, focus states, keyboard support, contrast.
-13. **A slop checklist** your agent runs before it says "done".
+6. **A point of view.** Write a design direction first, pick one that fits the product (showcase, editorial, Swiss, raw, tactile, playful, dense tool), add a signature moment.
+7. **Motion with a job.** Every animation states what it explains; timings; reduced-motion support.
+8. **Components.** Reuse a good component library, keep components small and reusable, respect licences.
+9. **Imagery and icons.** Real UI with data that adds up, real photos, one icon set, no sparkles for "AI".
+10. **Interface states and forms.** Empty, loading, error and success states; forms that help.
+11. **Laws of UX.** Progressive disclosure, defaults, recognition over recall, grouping, progress, peak-end, applied as rules.
+12. **Responsive and fast.** 360 px first, no layout shift, fonts and images that load fast.
+13. **Accessibility.** Semantic HTML, focus states, keyboard support, contrast.
+14. **Review by looking.** Screenshot at desktop and phone widths, compare with a strong reference, fix three flaws, repeat.
+15. **A slop checklist** your agent runs before it says "done".
 
 Read the full playbook: [`rules/unslop.md`](rules/unslop.md).
 

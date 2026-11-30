@@ -55,10 +55,18 @@ function lineStartsOf(text) {
 }
 
 // A finding is skipped when its line says `unslop-ignore` or the line above says `unslop-ignore-next-line`.
-function isIgnored(lines, line) {
-  const current = lines[line - 1] ?? "";
-  const previous = lines[line - 2] ?? "";
-  return /unslop-ignore(?!-)/.test(current) || previous.includes("unslop-ignore-next-line");
+// Either can name the rules it waives, with a reason: `unslop-ignore gradient-text, neon-glow: brand colours`.
+// Without rule names it waives every rule on that line.
+const WAIVER = /unslop-ignore(-next-line)?(?![\w-])(?:\s+([a-z][a-z0-9-]*(?:\s*,\s*[a-z][a-z0-9-]*)*))?/;
+
+function waives(text, id, nextLine) {
+  const match = WAIVER.exec(text);
+  if (!match || Boolean(match[1]) !== nextLine) return false;
+  return !match[2] || match[2].split(/\s*,\s*/).includes(id);
+}
+
+function isIgnored(lines, line, id) {
+  return waives(lines[line - 1] ?? "", id, false) || waives(lines[line - 2] ?? "", id, true);
 }
 
 const shorten = (text) => {
@@ -80,7 +88,7 @@ export function lintText(text, extension, compiled) {
     const reported = matches.slice(pattern.max ?? 0, pattern.once ? (pattern.max ?? 0) + 1 : undefined);
     for (const match of reported) {
       const { line, column } = position(lineStarts, match.index);
-      if (isIgnored(lines, line)) continue;
+      if (isIgnored(lines, line, pattern.id)) continue;
       findings.push({
         id: pattern.id,
         severity: pattern.severity,

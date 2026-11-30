@@ -17,6 +17,7 @@
     "bin",
     "src",
     "rules",
+    "templates",
     "patterns",
     "libraries.json",
     "schema",

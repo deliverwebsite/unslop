@@ -6,6 +6,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { hasBlock, replaceBlock, wrapBlock } from "./markers.js";
 import { readPackageFile } from "./files.js";
+import { withHook } from "./hook.js";
 import { BLOCK, SOURCE, TARGETS, installNotice, render } from "./targets.js";
 
 export const AGENT_IDS = TARGETS.map((target) => target.id);
@@ -26,8 +27,43 @@ export function nextContent(target, current, rules, version) {
   return `${current.trimEnd()}\n\n${wrapBlock(BLOCK, block)}\n`;
 }
 
-// Returns one entry per agent: { id, path, action: "created" | "updated" | "unchanged" }.
-export async function init({ cwd = process.cwd(), agents, dryRun = false, version }) {
+// The design direction file (DESIGN.md format). Created from the template once; never overwritten, since the
+// project fills it in.
+export const DESIGN_FILE = "DESIGN.md";
+
+async function initDesign(cwd, dryRun) {
+  const path = join(cwd, DESIGN_FILE);
+  if (existsSync(path)) return { id: "design", path: DESIGN_FILE, action: "kept" };
+  if (!dryRun) await writeFile(path, await readPackageFile(`templates/${DESIGN_FILE}`));
+  return { id: "design", path: DESIGN_FILE, action: "created" };
+}
+
+// The Claude Code hook that lints each UI file the agent edits. Merged into .claude/settings.json, keeping
+// everything already there; refuses to touch a settings file it can't parse.
+export const HOOK_SETTINGS = ".claude/settings.json";
+
+async function initHook(cwd, dryRun) {
+  const path = join(cwd, HOOK_SETTINGS);
+  const current = await readFile(path, "utf8").catch(() => null);
+  let parsed = {};
+  if (current !== null) {
+    try {
+      parsed = JSON.parse(current);
+    } catch {
+      throw new Error(`${HOOK_SETTINGS} isn't valid JSON, so the hook wasn't added. Fix the file and run again.`);
+    }
+  }
+  const { settings, changed } = withHook(parsed);
+  if (changed && !dryRun) {
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, `${JSON.stringify(settings, null, 2)}\n`);
+  }
+  const action = !changed ? "unchanged" : current === null ? "created" : "updated";
+  return { id: "hook", path: HOOK_SETTINGS, action };
+}
+
+// Returns one entry per file: { id, path, action: "created" | "updated" | "unchanged" | "kept" }.
+export async function init({ cwd = process.cwd(), agents, dryRun = false, design = false, hook = false, version }) {
   const ids = agents?.length ? agents : detectAgents(cwd);
   const unknown = ids.filter((id) => !AGENT_IDS.includes(id));
   if (unknown.length > 0) throw new Error(`Unknown agent: ${unknown.join(", ")}. Choose from ${AGENT_IDS.join(", ")}.`);
@@ -45,5 +81,7 @@ export async function init({ cwd = process.cwd(), agents, dryRun = false, versio
     }
     results.push({ id: target.id, path: target.installPath, action });
   }
+  if (design) results.push(await initDesign(cwd, dryRun));
+  if (hook) results.push(await initHook(cwd, dryRun));
   return results;
 }
