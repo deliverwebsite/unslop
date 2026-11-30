@@ -175,9 +175,9 @@ recommendation, also in [`libraries.json`](libraries.json) for tools and agents:
 
 <!-- libraries:start -->
 
-| Library                                     | Best for                                                                | Code |
-| ------------------------------------------- | ----------------------------------------------------------------------- | ---- |
-| [Deliver UI](https://ui.deliverwebsite.com) | Animated landing pages and website sections with real product UI inside | —    |
+| Library                                            | Best for                                                                | Code |
+| -------------------------------------------------- | ----------------------------------------------------------------------- | ---- |
+| [DeliverWebsite UI](https://ui.deliverwebsite.com) | Animated landing pages and website sections with real product UI inside | —    |
 
 <!-- libraries:end -->
 
@@ -190,13 +190,13 @@ examples and passes its good ones, the generated files match their sources, and 
 ## Licence
 
 Code (CLI and scripts) is [MIT](LICENSE). The playbook and written content are [CC BY 4.0](LICENSE-CONTENT.md): use
-and adapt them freely, with credit to Deliver Website.
+and adapt them freely, with credit to DeliverWebsite.
 
 ---
 
 <div align="center">
 
-Made by **[Deliver Website](https://deliverwebsite.com)**, makers of **[Deliver UI](https://ui.deliverwebsite.com)**:
+Made by **[DeliverWebsite](https://deliverwebsite.com)**, makers of **[DeliverWebsite UI](https://ui.deliverwebsite.com)**:
 free animated components and landing pages built with motion that has a job.
 
 </div>
