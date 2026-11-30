@@ -6,7 +6,8 @@ on:
     branches: [main]
 
 jobs:
-  check:
+  test:
+    name: test (node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -22,3 +23,12 @@ jobs:
       # Data files follow their schemas, every lint check passes its examples, generated files are up to date,
       # the tests pass, and everything is formatted.
       - run: npm run check
+
+  # Branch protection requires one status named "check". It passes only when every Node version above passed,
+  # so the required check doesn't change when the version list does.
+  check:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = "success"
