@@ -199,6 +199,18 @@
         ],
         "good": ["<p class=\"uppercase tracking-widest\">Pricing</p>", "h3 { text-transform: uppercase; }"]
       }
+    },
+    {
+      "id": "tiny-text",
+      "severity": "warn",
+      "scope": "style",
+      "regex": "font-size\\s*:\\s*(?:[0-9](?:\\.\\d+)?|1[01](?:\\.\\d+)?)px|\\btext-\\[(?:[0-9]|1[01])px\\]",
+      "message": "Text smaller than 12 px, hard to read for many people and on small screens.",
+      "fix": "Use 12 px as the floor for the smallest labels and 14 px or more for anything people need to read.",
+      "examples": {
+        "bad": ["font-size: 10px;", "<span class=\"text-[9px]\">"],
+        "good": ["font-size: 12px;", "font-size: 0.875rem;", "font-size: 14px;"]
+      }
     }
   ]
 }

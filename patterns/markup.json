@@ -96,6 +96,34 @@
         "bad": ["<Sparkles size={16} />", "<span>✨ AI summary</span>"],
         "good": ["<FileText size={16} />"]
       }
+    },
+    {
+      "id": "input-without-label",
+      "severity": "error",
+      "scope": "markup",
+      "regex": "<(?:input|textarea|select)\\b(?![^>]*\\b(?:aria-label|aria-labelledby|id)\\s*=)(?![^>]*\\btype\\s*=\\s*[\"'](?:hidden|submit|button|reset|checkbox|radio)[\"'])[^>]*>",
+      "message": "Form field with no label: placeholder text disappears as soon as someone types.",
+      "fix": "Give the field an id and a visible <label for=\"…\"> above it, or aria-label if a visible label truly can't fit.",
+      "examples": {
+        "bad": ["<input placeholder=\"Email\">", "<textarea placeholder=\"Message\"></textarea>"],
+        "good": [
+          "<label for=\"email\">Work email</label><input id=\"email\" type=\"email\">",
+          "<input type=\"hidden\" name=\"t\">",
+          "<input aria-label=\"Search invoices\">"
+        ]
+      }
+    },
+    {
+      "id": "positive-tabindex",
+      "severity": "warn",
+      "scope": "markup",
+      "regex": "\\btabindex\\s*=\\s*[\"'{]?\\s*[1-9]",
+      "message": "Positive tabindex: it pulls this element ahead of the page's natural keyboard order.",
+      "fix": "Fix the order in the markup instead. Use tabindex=\"0\" to make something focusable, \"-1\" for focus by script only.",
+      "examples": {
+        "bad": ["<div tabindex=\"3\">"],
+        "good": ["<div tabindex=\"0\">", "<div tabindex=\"-1\">"]
+      }
     }
   ]
 }

@@ -36,6 +36,9 @@ and error states, and reuse a good component library instead of hand-rolling gen
 How it was made, including a first attempt that passed the linter and still looked generated:
 [`examples/brieflet`](examples/brieflet).
 
+An app screen gets the same treatment: [`examples/ledgerline`](examples/ledgerline) turns a stat-card dashboard into
+an aged-receivables view whose numbers add up.
+
 ## Use it in 30 seconds
 
 Run this in your project. It finds the agents you use (Claude Code, Cursor, Copilot, or any tool that reads
@@ -129,6 +132,8 @@ puts each finding on the changed line of the pull request; `--json` is there for
 | `arrow-everywhere`                | warning | Arrows on many buttons and links in this file.                                                 |
 | `italic-headline-word`            | warning | One word set in italic inside a headline for flair.                                            |
 | `sparkle-icon`                    | warning | Sparkle icon, the stock symbol for "AI".                                                       |
+| `input-without-label`             | error   | Form field with no label: placeholder text disappears as soon as someone types.                |
+| `positive-tabindex`               | warning | Positive tabindex: it pulls this element ahead of the page's natural keyboard order.           |
 | `purple-blue-gradient`            | error   | Purple/indigo gradient, the most recognised default of generated interfaces.                   |
 | `default-indigo-accent`           | warning | The framework's default indigo/violet accent is used throughout.                               |
 | `gradient-text`                   | warning | Gradient text used more than once in this file.                                                |
@@ -143,6 +148,7 @@ puts each finding on the changed line of the pull request; `--json` is there for
 | `coloured-left-border`            | warning | Coloured left border used as decoration on several blocks.                                     |
 | `hero-glow-blob`                  | warning | Large blurred shape, usually a coloured glow behind the hero.                                  |
 | `eyebrow-labels`                  | warning | Small spaced-out uppercase labels (eyebrows) used throughout this file.                        |
+| `tiny-text`                       | warning | Text smaller than 12 px, hard to read for many people and on small screens.                    |
 
 <!-- patterns:end -->
 

@@ -1,0 +1,271 @@
+/* Ledgerline "after" page. Tokens come from DESIGN.md. The visual idea is the aged-receivables report: money sorted
+   by how late it is, getting darker with age. Stamp red marks only what is 61+ days late. */
+:root {
+  --ink: #1a1c1e;
+  --page: #f7f8f8;
+  --surface: #ffffff;
+  --muted: #5b6168;
+  --rule: #e2e5e8;
+  --age-0: #d5dade;
+  --age-1: #a9b1b8;
+  --age-2: #6f7a84;
+  --stamp: #a8321f;
+  --font: "Public Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eceef0;
+    --page: #121416;
+    --surface: #1a1d20;
+    --muted: #9aa3ab;
+    --rule: #2a2e33;
+    --age-0: #3a4148;
+    --age-1: #56606a;
+    --age-2: #7d8893;
+    --stamp: #e0644f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--rule);
+}
+.side a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.side a[aria-current="page"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+}
+.side .brand {
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+main {
+  padding: 32px 40px 48px;
+  max-width: 1120px;
+}
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.asof {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* The aging bar: segment widths are each bucket's share of what's outstanding, so the bar is the report itself */
+.aging {
+  margin-top: 40px;
+}
+.aging h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+.bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+}
+.seg {
+  flex: var(--share) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.seg::before {
+  content: "";
+  align-self: stretch;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--age-0);
+}
+.seg[data-bucket="1-30"]::before {
+  background: var(--age-1);
+}
+.seg[data-bucket="31-60"]::before {
+  background: var(--age-2);
+}
+.seg.urgent::before {
+  background: var(--stamp);
+}
+.seg[aria-pressed="true"]::before {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.seg .name {
+  color: var(--muted);
+  font-size: 13px;
+}
+.seg .amt {
+  font-size: 20px;
+  font-weight: 700;
+}
+.status {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+/* The ledger: numbers right-aligned in one format, the 61+ row marked by the same stamp red */
+.ledger {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.ledger th {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger tr:last-child td {
+  border-bottom: 0;
+}
+.ledger .num {
+  text-align: right;
+}
+.ledger .id {
+  color: var(--muted);
+}
+.ledger tr.urgent td:first-child {
+  box-shadow: inset 3px 0 0 var(--stamp);
+}
+.ledger tr.urgent td:nth-child(4) {
+  color: var(--stamp);
+  font-weight: 700;
+}
+
+.done {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.done h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.done p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.note {
+  grid-column: 1 / -1;
+  padding: 16px 40px 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 16px;
+  }
+  .side .brand {
+    margin: 0 16px 0 0;
+  }
+  main {
+    padding: 24px 16px 40px;
+  }
+  .bar {
+    flex-direction: column;
+  }
+  .seg {
+    flex: none;
+  }
+  .ledger thead {
+    display: none;
+  }
+  .ledger tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .ledger td:nth-child(3),
+  .ledger td:nth-child(4) {
+    display: none;
+  }
+  .ledger td:nth-child(6) {
+    grid-column: 1 / -1;
+    color: var(--muted);
+  }
+  .note {
+    padding: 16px;
+  }
+}

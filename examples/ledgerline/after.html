@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- The "after": the same dashboard rebuilt with the unslop playbook and examples/ledgerline/DESIGN.md. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outstanding invoices: Ledgerline</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="side" aria-label="Main">
+      <a class="brand" href="/">Ledgerline</a>
+      <a href="/outstanding" aria-current="page">Outstanding</a>
+      <a href="/paid">Paid</a>
+      <a href="/clients">Clients</a>
+      <a href="/reminders">Reminder schedule</a>
+      <a href="/settings">Settings</a>
+    </nav>
+
+    <main>
+      <header class="head">
+        <div>
+          <h1>Outstanding invoices</h1>
+          <p class="asof">Harbour &amp; Pine Studio, as of 3 December 2026</p>
+        </div>
+        <a class="btn" href="/invoices/new">New invoice</a>
+      </header>
+
+      <section class="aging" aria-labelledby="aging-title">
+        <h2 id="aging-title">$15,940 outstanding, $10,890 of it overdue</h2>
+        <div class="bar" role="group" aria-label="Filter invoices by age">
+          <button class="seg" data-bucket="current" style="--share: 31.7" aria-pressed="false">
+            <span class="name">Not yet due</span><span class="amt">$5,050</span>
+          </button>
+          <button class="seg" data-bucket="1-30" style="--share: 19.1" aria-pressed="false">
+            <span class="name">1–30 days late</span><span class="amt">$3,040</span>
+          </button>
+          <button class="seg" data-bucket="31-60" style="--share: 32" aria-pressed="false">
+            <span class="name">31–60 days late</span><span class="amt">$5,100</span>
+          </button>
+          <button class="seg urgent" data-bucket="61+" style="--share: 17.2" aria-pressed="false">
+            <span class="name">61+ days late</span><span class="amt">$2,750</span>
+          </button>
+        </div>
+        <p class="status" aria-live="polite">Showing all 6 invoices. Choose an age to filter.</p>
+      </section>
+
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">Client</th>
+            <th scope="col">Invoice</th>
+            <th scope="col">Due</th>
+            <th scope="col" class="num">Days late</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Next reminder</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-bucket="61+" class="urgent">
+            <td>Pellow Builders</td>
+            <td class="id">INV-1008</td>
+            <td>27 Sep</td>
+            <td class="num">67</td>
+            <td class="num">$2,750.00</td>
+            <td>Phone call today, then final notice</td>
+          </tr>
+          <tr data-bucket="31-60">
+            <td>Marlow Studio</td>
+            <td class="id">INV-1019</td>
+            <td>20 Oct</td>
+            <td class="num">44</td>
+            <td class="num">$5,100.00</td>
+            <td>Second reminder, 5 Dec</td>
+          </tr>
+          <tr data-bucket="1-30">
+            <td>Blue Tern Café</td>
+            <td class="id">INV-1027</td>
+            <td>12 Nov</td>
+            <td class="num">21</td>
+            <td class="num">$640.00</td>
+            <td>Second reminder, 4 Dec</td>
+          </tr>
+          <tr data-bucket="1-30">
+            <td>Okafor &amp; Lee</td>
+            <td class="id">INV-1031</td>
+            <td>21 Nov</td>
+            <td class="num">12</td>
+            <td class="num">$2,400.00</td>
+            <td>First reminder sent 28 Nov</td>
+          </tr>
+          <tr data-bucket="current">
+            <td>Fernhill Dental</td>
+            <td class="id">INV-1038</td>
+            <td>5 Dec</td>
+            <td class="num">–</td>
+            <td class="num">$3,200.00</td>
+            <td>Due-date email, 5 Dec</td>
+          </tr>
+          <tr data-bucket="current">
+            <td>Corbett Joinery</td>
+            <td class="id">INV-1042</td>
+            <td>9 Dec</td>
+            <td class="num">–</td>
+            <td class="num">$1,850.00</td>
+            <td>Due-date email, 9 Dec</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="done" aria-labelledby="done-title">
+        <h2 id="done-title">Paid this week</h2>
+        <p>Three invoices, $4,180, all paid after the first reminder. Nothing needed a phone call.</p>
+      </section>
+    </main>
+    <p class="note">
+      Ledgerline is a fictional product made for the unslop examples. Names and numbers are sample data.
+    </p>
+    <script src="filter.js" defer></script>
+  </body>
+</html>
