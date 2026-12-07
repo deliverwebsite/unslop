@@ -156,21 +156,18 @@ puts each finding on the changed line of the pull request; `--json` is there for
 
 ## What the playbook covers
 
-1. **Start from the product.** The hero shows the product working; the main feature and action dominate; no filler badges or eyebrows.
-2. **Copy a person would write.** Banned phrases and tell-words, no slogans or invented stats, no decorative dots or arrows.
-3. **Typography.** A typeface chosen on purpose, a fixed-ratio type scale, no flair italics, mono only where it means something.
-4. **Colour.** A neutral base plus one accent from the product, as tokens. No purple gradients, glows, cream-by-default or glass.
-5. **Layout and spacing.** An 8 px scale, varied rhythm, not everything a card, nested radii, optical alignment.
-6. **A point of view.** Write a design direction first, pick one that fits the product (showcase, editorial, Swiss, raw, tactile, playful, dense tool), add a signature moment.
-7. **Motion with a job.** Every animation states what it explains; timings; reduced-motion support.
-8. **Components.** Reuse a good component library, keep components small and reusable, respect licences.
-9. **Imagery and icons.** Real UI with data that adds up, real photos, one icon set, no sparkles for "AI".
-10. **Interface states and forms.** Empty, loading, error and success states; forms that help.
-11. **Laws of UX.** Progressive disclosure, defaults, recognition over recall, grouping, progress, peak-end, applied as rules.
-12. **Responsive and fast.** 360 px first, no layout shift, fonts and images that load fast.
-13. **Accessibility.** Semantic HTML, focus states, keyboard support, contrast.
-14. **Review by looking.** Screenshot at desktop and phone widths, compare with a strong reference, fix three flaws, repeat.
-15. **A slop checklist** your agent runs before it says "done".
+It starts with a process the agent follows in order, because rules alone don't make an agent think before it codes:
+
+1. **Brief.** Who it's for, the one action, what's different, and the product's world, written before any code.
+2. **Direction.** A `DESIGN.md` with an idea taken from that world, a reasoned typeface and accent, and one signature
+   moment, shown to you before building.
+3. **Build** against the rules, with a component library.
+4. **Check by looking.** Lint clean, screenshots at desktop and phone widths, three flaws named and fixed.
+5. **Report** what was checked and what was assumed.
+
+Then the rules: the six that matter most (an idea from the product's world, the product shown working, one motif,
+one colour with one meaning, nothing invented, consistency over effects), followed by copy, type, colour, layout,
+motion, states and forms, components, imagery, responsive and accessible, and a checklist.
 
 Read the full playbook: [`rules/unslop.md`](rules/unslop.md).
 

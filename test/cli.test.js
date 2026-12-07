@@ -27,7 +27,7 @@ test("init writes AGENTS.md when no agent is detected", async () => {
   assert.deepEqual(result, { id: "agents", path: "AGENTS.md", action: "created" });
   const text = await readFile(join(cwd, "AGENTS.md"), "utf8");
   assert.match(text, /^<!-- unslop:start -->/);
-  assert.match(text, /## 2\. Copy that a person would write/);
+  assert.match(text, /## The process: follow these steps in order/);
 });
 
 test("init keeps a project's own instructions and updates its block in place", async () => {

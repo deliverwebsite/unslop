@@ -60,7 +60,7 @@ export const TARGETS = [
     header: frontmatter({
       name: "unslop",
       description:
-        "Use when designing or building any website, landing page or app interface, so it doesn't look AI-generated. Product-first layout, specific copy, one accent colour, motion with a job, real interface states, reusable components.",
+        "Use when designing or building any website, landing page or app interface, so it doesn't look AI-generated. Follows a brief, direction, build, check process: an idea from the product's world, specific copy, one accent with one meaning, motion with a job, real states.",
     }),
   },
 ];
