@@ -1,6 +1,6 @@
 {
   "name": "@deliverwebsite/unslop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A design playbook for AI coding agents, plus a linter that catches the tells of AI-generated interfaces.",
   "type": "module",
   "license": "MIT",
